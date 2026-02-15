@@ -1,18 +1,20 @@
-import type { RouteRecordRaw } from 'vue-router';
+import { route } from 'quasar/wrappers';
+import { createRouter, createWebHistory } from 'vue-router';
 
-const routes: RouteRecordRaw[] = [
+const routes = [
   {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
-  },
-
-  // Always leave this as last one,
-  // but you can also remove it
-  {
-    path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
+    children: [
+      { path: '', component: () => import('pages/PaymentPage.vue') },
+      { path: 'balance', component: () => import('pages/BalancePage.vue') },
+    ],
   },
 ];
 
-export default routes;
+export default route(function () {
+  return createRouter({
+    history: createWebHistory(),
+    routes,
+  });
+});
